@@ -104,6 +104,43 @@ body: {"id": 1, "password": "exemple"}
 
 `[{"label": "login", "value": "exemple"}, {"label": "password", "value": "exemple_password"}]`
 
+***
+
+* ## Удаление секрета по id и мастер паролю
+
+> эндпоинт:
+
+`/delet_secret`
+
+> метод:
+
+DELETE
+
+> аргументы (указываются в теле запроса в формате json):
+
+1. id - id секрета в базе данных
+2. password - мастер пароль
+
+> возвращает:
+
+возвращает http status Not Found (404), если id в базе данных не существует
+
+возвращает http status Forbidden (403), если password не совпадает с заданным мастер паролем
+
+возвращает http status Ok (200), если удалось успешно удалить секрет
+
+> пример запроса:
+
+DELETE `http://127.0.0.1:5678/delete_secret`
+
+body: {"id": 1, "password": "exemple"}
+
+> пример ответа:
+
+Ok 200
+
+
+
 
 
 
