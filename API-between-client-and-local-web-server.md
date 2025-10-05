@@ -53,8 +53,10 @@ POST
 
 2. data - список из полей секрета (поле секрета представляет из себя объект (словарь) с 2 ключами - label (заголовок поля) и value (значение поля))
 
+3. password - мастер пароль
 > возвращает:
 
+возвращает http status Forbidden (403), если мастер пароль не совпадает
 возвращает http status Created (201)
 
 Ничего в теле не возвращает
@@ -64,7 +66,7 @@ POST
 
 POST `http://127.0.0.1:5678/create_secret`
 
-body: `{"name": "new_secret", "data": [{"label": "login", "value": "exemple"}, {"label": "password", "value": "exemple_password"}]}`
+body: `{"name": "new_secret", "password": "exemple", "data": [{"label": "login", "value": "exemple"}, {"label": "password", "value": "exemple_password"}]}`
 
 
 ***
